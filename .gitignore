@@ -1,0 +1,5 @@
+build/
+signing.local
+.DS_Store
+*.o
+local/
