@@ -26,6 +26,8 @@ Switch modes from the menu bar, the settings window, or a *toggle chord*: any ch
 
 To bind, pick a function and move the control.
 
+The settings window also shows the keys you hold on a grand staff, with the chord name and the role of each note.
+
 Interface in English and Chinese; follows the system language unless set in settings.
 
 ## Requirements
@@ -75,10 +77,11 @@ Shell command bindings run as you, with Midivisi's permissions, including Access
 
 ## Development
 
-The code is three files in `Sources/`:
+The code is four files in `Sources/`:
 
 - `Engine.swift`: configuration, MIDI input, routing and actions
 - `UI.swift`: settings window and menu bar
+- `Staff.swift`: note spelling, chord names and the grand staff
 - `DDC.swift`: DDC/CI brightness over `IOAVService`
 
 Launch flags useful when working on the interface:

@@ -298,7 +298,15 @@ final class Engine: ObservableObject {
     }
 
     /// True while the settings window is on screen; live feedback (animations, last message) is skipped otherwise
-    var uiActive = false
+    var uiActive = false { didSet { if uiActive { publishHeld(grew: false) } } }
+    /// Notes held at the latest key press (what the staff shows) and the ones still down
+    @Published var staffNotes: [Int] = []
+    @Published var staffHeld: Set<Int> = []
+    private func publishHeld(grew: Bool) {
+        guard uiActive else { return }
+        if grew { staffNotes = held.sorted() }
+        if staffHeld != held { staffHeld = held }
+    }
     var controlMode: Bool { mode == .control }
     @Published var connected: [String] = []
     @Published var allSources: [String] = []
@@ -419,7 +427,7 @@ final class Engine: ObservableObject {
 
     private var client = MIDIClientRef()
     private var port = MIDIPortRef()
-    private var held = Set<Int>()
+    private var held = Set<Int>() { didSet { if held != oldValue { publishHeld(grew: held.count > oldValue.count) } } }
     private var chordLatched = false
     private var chordCapture = Set<Int>()
     private var saveWork: DispatchWorkItem?

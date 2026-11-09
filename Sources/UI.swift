@@ -566,7 +566,11 @@ struct SettingsView: View {
             RoutingStrip(engine: engine).background(Palette.strip)
             Divider()
             HStack(spacing: 0) {
-                MappingsPane(engine: engine).frame(maxWidth: .infinity, maxHeight: .infinity)
+                VStack(spacing: 0) {
+                    NowPlayingCard(engine: engine)
+                    Divider()
+                    MappingsPane(engine: engine).frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
                 Divider()
                 SidePane(engine: engine).frame(width: 268)
             }
@@ -648,7 +652,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             w.titleVisibility = .hidden
             w.isReleasedWhenClosed = false
             w.contentMinSize = NSSize(width: 1080, height: 600)
-            w.setContentSize(NSSize(width: 1120, height: 680))
+            w.setContentSize(NSSize(width: 1120, height: 820))
             w.center()
             w.setFrameAutosaveName("MidivisiSettings")
             // Live feedback only while the window is actually visible
